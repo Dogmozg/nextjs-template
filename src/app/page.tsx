@@ -1,10 +1,11 @@
+'use client';
+
 import { Page } from '@/components/Page';
-import Link from 'next/link';
 
 export default function Home() {
   return (
-    <Page>
-      <div className="flex flex-col gap-8 pb-10">
+    <Page back={false}>
+      <div className="flex flex-col gap-8 pb-10 px-4">
         
         {/* ===== ГЛАВНЫЙ ЭКРАН (HERO) ===== */}
         <section className="flex flex-col items-center text-center gap-4 pt-4">
@@ -19,7 +20,6 @@ export default function Home() {
             Получай проверенные лайфхаки для продуктивности, финансов и порядка в жизни. Без воды и спама.
           </p>
           
-          {/* Кнопка действия (Тут может быть ссылка на вашего бота или TON Connect) */}
           <button className="mt-2 w-full max-w-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-all shadow-lg active:scale-95">
             Открыть Лайфхак Дня
           </button>
@@ -65,7 +65,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ===== БЛОК "ЛАЙФХАК ДНЯ" (Пример контента) ===== */}
+        {/* ===== БЛОК "ЛАЙФХАК ДНЯ" ===== */}
         <section className="flex flex-col gap-3">
           <h2 className="text-xl font-bold text-gray-900 dark:text-white">🔥 Лайфхак дня</h2>
           <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-5 rounded-2xl text-white shadow-md">
@@ -101,7 +101,6 @@ export default function Home() {
           <p>© 2024 DailyHack. Все права защищены.</p>
           <p className="mt-1">Сделано с любовью в Telegram Mini Apps</p>
         </footer>
-
       </div>
     </Page>
   );
