@@ -5,6 +5,8 @@ import {
   init,
   initData,
   miniApp,
+  themeParams,
+  viewport,
   useLaunchParams,
   useSignal,
   mockTelegramEnv,
@@ -32,7 +34,7 @@ if (typeof window !== 'undefined') {
       mockTelegramEnv({
         launchParams: {
           tgWebAppPlatform: 'tdesktop',
-          tgWebAppVersion: '8.0', // <-- ИЗМЕНЕНО: версия 6.0 -> 8.0
+          tgWebAppVersion: '8.0',
           tgWebAppThemeParams: {
             bg_color: '#ffffff',
             text_color: '#000000',
@@ -46,6 +48,12 @@ if (typeof window !== 'undefined') {
 
   // Инициализируем SDK
   init();
+
+  // Монтируем компоненты, которые используются в приложении
+  themeParams.mount();
+  miniApp.mount();
+  initData.mount();
+  viewport.mount(); // может быть асинхронным, но для базовой работы достаточно
 }
 
 function RootInner({ children }: PropsWithChildren) {
