@@ -6,7 +6,6 @@ import {
   initData,
   miniApp,
   themeParams,
-  viewport,
   useLaunchParams,
   useSignal,
   mockTelegramEnv,
@@ -46,14 +45,12 @@ if (typeof window !== 'undefined') {
     }
   }
 
-  // Инициализируем SDK
+  // 1. Инициализируем SDK
   init();
 
-  // Монтируем компоненты, которые используются в приложении
+  // 2. Монтируем компоненты, которые используются (initData монтировать НЕ нужно!)
   themeParams.mount();
   miniApp.mount();
-  initData.mount();
-  viewport.mount(); // может быть асинхронным, но для базовой работы достаточно
 }
 
 function RootInner({ children }: PropsWithChildren) {
