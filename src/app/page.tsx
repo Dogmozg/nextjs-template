@@ -386,7 +386,7 @@ export default function Home() {
             <span className="text-blue-600">каждый день</span>
           </h1>
           <p className="text-gray-500 dark:text-gray-400 text-sm max-w-xs mx-auto">
-            Топ-1000 английских слов. Сегодня {displayDay}-й день твоего обучения.
+            Топ-1000 английских слов. Твоя ежедневная подборка на сегодня.
           </p>
           
           <button 
