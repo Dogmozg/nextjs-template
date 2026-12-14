@@ -32,7 +32,7 @@ if (typeof window !== 'undefined') {
       mockTelegramEnv({
         launchParams: {
           tgWebAppPlatform: 'tdesktop',
-          tgWebAppVersion: '6.0',
+          tgWebAppVersion: '8.0', // <-- ИЗМЕНЕНО: версия 6.0 -> 8.0
           tgWebAppThemeParams: {
             bg_color: '#ffffff',
             text_color: '#000000',
@@ -44,7 +44,7 @@ if (typeof window !== 'undefined') {
     }
   }
 
-  // Инициализируем SDK в любом случае (и в Telegram, и вне его)
+  // Инициализируем SDK
   init();
 }
 
