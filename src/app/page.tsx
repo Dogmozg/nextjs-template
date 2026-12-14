@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Page } from '@/components/Page';
 
 const wordDatabase: Record<number, { word: string; trans: string; ru: string; ex: string }[]> = {
   1: [
@@ -370,14 +371,12 @@ export default function Home() {
   const displayDay = currentDay > 30 ? 1 : currentDay;
   const todayWords = wordDatabase[displayDay] || wordDatabase[1];
 
-  // Состояние: начат ли урок
   const [isStarted, setIsStarted] = useState(false);
 
   return (
     <Page back={false}>
       <div className="flex flex-col gap-8 pb-10 px-4">
         
-        {/* ===== ГЛАВНЫЙ ЭКРАН (HERO) ===== */}
         <section className="flex flex-col items-center text-center gap-4 pt-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">
             <span>🇬🇧</span> Твой ежедневный английский
@@ -390,7 +389,6 @@ export default function Home() {
             Топ-1000 английских слов. Сегодня {displayDay}-й день твоего обучения.
           </p>
           
-          {/* Кнопка теперь работает */}
           <button 
             onClick={() => setIsStarted(true)}
             className={`mt-2 w-full max-w-xs font-semibold py-3 px-6 rounded-xl transition-all shadow-lg active:scale-95 ${
@@ -403,7 +401,6 @@ export default function Home() {
           </button>
         </section>
 
-        {/* ===== СЛОВА ДНЯ (Появляются после нажатия) ===== */}
         {isStarted ? (
           <section className="flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex justify-between items-end">
@@ -425,7 +422,6 @@ export default function Home() {
             </div>
           </section>
         ) : (
-          /* Заглушка до нажатия на кнопку */
           <div className="text-center py-10 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700">
             <p className="text-gray-500 dark:text-gray-400">
               Нажмите кнопку выше, чтобы открыть 10 слов на сегодня.
@@ -433,7 +429,6 @@ export default function Home() {
           </div>
         )}
 
-        {/* ===== МЕСТО ДЛЯ РЕКЛАМЫ РСЯ ===== */}
         <section className="w-full bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-4 border border-gray-100 dark:border-gray-800 flex flex-col items-center justify-center min-h-[120px]">
           <span className="text-xs text-gray-400 mb-2">Реклама</span>
           <div className="text-gray-400 text-sm italic">
