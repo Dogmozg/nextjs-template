@@ -2,6 +2,7 @@
 
 import { type PropsWithChildren, useEffect } from 'react';
 import {
+  init,
   initData,
   miniApp,
   useLaunchParams,
@@ -18,14 +19,14 @@ import { setLocale } from '@/core/i18n/locale';
 
 import './styles.css';
 
-// Если мы открыты не в Telegram (например, в браузере для проверки РСЯ),
-// мы принудительно включаем имитацию (mock), чтобы не было ошибки.
+// Выполняем инициализацию только на клиенте (в браузере)
 if (typeof window !== 'undefined') {
-  const isTMA = 
-    window.location.hash.includes('tgWebAppData') || 
-    (window as any).TelegramWebviewProxy !== undefined || 
+  const isTMA =
+    window.location.hash.includes('tgWebAppData') ||
+    (window as any).TelegramWebviewProxy !== undefined ||
     (window as any).Telegram?.WebApp?.initData !== undefined;
 
+  // Если мы не в Telegram, включаем имитацию
   if (!isTMA) {
     try {
       mockTelegramEnv({
@@ -42,6 +43,9 @@ if (typeof window !== 'undefined') {
       console.warn('Mock failed', e);
     }
   }
+
+  // Инициализируем SDK в любом случае (и в Telegram, и вне его)
+  init();
 }
 
 function RootInner({ children }: PropsWithChildren) {
@@ -70,9 +74,6 @@ function RootInner({ children }: PropsWithChildren) {
 }
 
 export function Root(props: PropsWithChildren) {
-  // Unfortunately, Telegram Mini Apps does not allow us to use all features of
-  // the Server Side Rendering. That's why we are showing loader on the server
-  // side.
   const didMount = useDidMount();
 
   return didMount ? (
