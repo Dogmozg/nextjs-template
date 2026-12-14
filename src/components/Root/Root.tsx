@@ -5,7 +5,7 @@ import {
   init,
   initData,
   miniApp,
-  themeParams,
+  themeParams, // <-- ДОБАВЛЕН импорт themeParams
   useLaunchParams,
   useSignal,
   mockTelegramEnv,
@@ -45,10 +45,10 @@ if (typeof window !== 'undefined') {
     }
   }
 
-  // 1. Инициализируем SDK
+  // Инициализируем SDK
   init();
 
-  // 2. Монтируем компоненты, которые используются (initData монтировать НЕ нужно!)
+  // Монтируем компоненты, которые используем
   themeParams.mount();
   miniApp.mount();
 }
