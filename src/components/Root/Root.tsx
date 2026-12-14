@@ -5,7 +5,7 @@ import {
   init,
   initData,
   miniApp,
-  themeParams, // <-- ДОБАВЛЕН импорт themeParams
+  themeParams,
   useLaunchParams,
   useSignal,
   mockTelegramEnv,
@@ -48,9 +48,13 @@ if (typeof window !== 'undefined') {
   // Инициализируем SDK
   init();
 
-  // Монтируем компоненты, которые используем
-  themeParams.mount();
-  miniApp.mount();
+  // Монтируем необходимые компоненты
+  try {
+    themeParams.mount();
+    miniApp.mount();
+  } catch (e) {
+    console.warn('Mount failed', e);
+  }
 }
 
 function RootInner({ children }: PropsWithChildren) {
