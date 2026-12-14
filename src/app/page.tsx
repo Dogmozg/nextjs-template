@@ -428,14 +428,14 @@ export default function Home() {
             </p>
           </div>
         )}
-
+        {/* 
         <section className="w-full bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-4 border border-gray-100 dark:border-gray-800 flex flex-col items-center justify-center min-h-[120px]">
           <span className="text-xs text-gray-400 mb-2">Реклама</span>
           <div className="text-gray-400 text-sm italic">
             Здесь будет ваш рекламный блок
           </div>
         </section>
-
+         */}
         <footer className="mt-6 text-center text-xs text-gray-400 border-t border-gray-100 dark:border-gray-800 pt-6">
           <p>© 2024 Daily English. Все права защищены.</p>
         </footer>
