@@ -29,7 +29,6 @@ export default function Home() {
         <section className="w-full bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-4 border border-gray-100 dark:border-gray-800 flex flex-col items-center justify-center min-h-[120px]">
           <span className="text-xs text-gray-400 mb-2">Реклама</span>
           {/* ВСТАВЬТЕ СЮДА ВАШ КОД ОТ РСЯ (div и script) */}
-          {/* Например: <div id="yandex_rtb_R-A-XXXXXX-1"></div> */}
           <div className="text-gray-400 text-sm italic">
             Здесь будет ваш рекламный блок
           </div>
